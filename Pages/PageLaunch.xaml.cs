@@ -219,6 +219,9 @@ namespace BBPlusLauncher.Pages
             {
                 Logger.Write("正在启动：" + exe);
                 Logger.Write("启动参数：" + args);
+                // 装了 BepInEx 就顺手把记录插件装上（游戏内也开始记一份）
+                RecordPluginInstaller.EnsureInstalled();
+
                 var process = GameService.Start(exe, cfg.GamePath, args);
 
                 // 开一条游玩记录：退出时自动结算时长
@@ -230,6 +233,7 @@ namespace BBPlusLauncher.Pages
                     process.Exited += (s2, e2) =>
                     {
                         var rec = PlayRecords.End();
+                        PlayRecords.ImportAuto();
                         if (rec != null)
                             Logger.Write("游玩记录已结算：" + rec.StartText + "，" + rec.DurationText);
                         Dispatcher.Invoke(() =>

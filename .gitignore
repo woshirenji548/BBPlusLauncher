@@ -1,8 +1,0 @@
-bin/
-obj/
-publish/
-tools/mods/
-tools/__pycache__/
-*.user
-*.suo
-.vs/

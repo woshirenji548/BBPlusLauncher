@@ -58,6 +58,7 @@ namespace BBPlusLauncher.Pages
                 TxtState.Text = "尚未指定游戏目录";
                 TxtStateDetail.Text = "先到「启动」页设置游戏位置；模组列表照样能看能下，只是不会自动装。";
                 TxtPluginPath.Text = "";
+                RefreshPython();
                 return;
             }
 
@@ -72,7 +73,36 @@ namespace BBPlusLauncher.Pages
                 TxtStateDetail.Text = "没检测到 winhttp.dll 或 BepInEx 文件夹，当前游戏加载不了模组。";
             }
             TxtPluginPath.Text = "插件目录：" + GameService.PluginsDir(gameDir);
+            RefreshPython();
             RefreshWatch(gameDir);
+        }
+
+        /// <summary>Python 那一行：没装模组接口就起不来，这里直接给装。</summary>
+        private void RefreshPython()
+        {
+            if (TxtPython == null) return;
+            TxtPython.Text = ModBrowser.HasPython
+                ? "Python：已安装，香蕉网模组页能正常加载。"
+                : "Python：没检测到。模组页靠 Python 脚本抓香蕉网，不装会打不开。点右边按钮会自动从 GitHub 下载安装包（安装时保持默认下一步即可）。";
+        }
+
+        private async void BtnInstallPython_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var progress = new Progress<string>(msg => { if (TxtPython != null) TxtPython.Text = "Python：" + msg; });
+                string path = await ModBrowser.InstallPythonAsync(progress);
+                if (path == null)
+                {
+                    MessageBox.Show(ModBrowser.LastError, "安装 Python", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                TxtPython.Text = "Python：安装程序已启动，装完点「重新检测」。";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "安装 Python", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
 
         /// <summary>报错检测那一块的状态。</summary>

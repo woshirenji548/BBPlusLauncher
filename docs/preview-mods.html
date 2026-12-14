@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#D2D6DC;font-family:"Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;font-size:13px;color:#343C4C}
+.win{width:980px;height:620px;margin:10px;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#D6DBFA 0%,#D6E3FA 45%,#D6ECFA 100%);box-shadow:0 2px 12px rgba(32,38,46,.25)}
+.title{height:48px;background:#196CFA;display:flex;align-items:center;position:relative;color:#fff}
+.logo{margin-left:19px;font-size:17px;font-weight:700}
+.tip{margin-left:14px;font-size:11.5px;color:rgba(255,255,255,.8);margin-top:2px}
+.cap{position:absolute;right:12px;display:flex;gap:16px;align-items:center;font-size:13px}
+.body{display:flex;height:572px}
+.side{width:200px;background:#fff;border-right:1px solid #F2F2F2;padding:14px 8px 12px}
+.grp{font-size:11px;color:#A6A6A6;margin:0 0 6px 14px}
+.grp.two{margin-top:14px}
+.item{height:42px;display:flex;align-items:center;border-radius:6px;position:relative;padding-left:14px}
+.item .ic{width:16px;color:#343C4C;font-size:13px}
+.item .tx{margin-left:8px}
+.item.on{background:#E6EFFE;border:1px solid #D2E2FE;padding-left:13px}
+.item.on .tx{font-weight:700;color:#1E6FFA}
+.item.on .ic{color:#1E6FFA}
+.bar{position:absolute;left:-1px;top:11px;width:2px;height:18px;background:#1E6FFA;border-radius:1px}
+.ver{font-size:11px;color:#B3B3B3;margin:8px 0 0 14px}
+.main{flex:1;padding:14px 25px 0;overflow:hidden}
+h1{font-size:19px;margin-bottom:9px}
+.card{background:rgba(255,255,255,.97);border-radius:5px;box-shadow:0 1px 6px rgba(52,61,74,.13);margin-bottom:10px;padding:0 14px 11px}
+.ct{font-size:13px;font-weight:700;height:30px;display:flex;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 10px;border-radius:3px;border:1px solid #C9DDF7;background:rgba(234,242,254,.5);color:#1E6FFA;font-size:11.5px;margin-left:8px}
+.btn.hi{border-color:#0555E1;background:#0555E1;color:#fff}
+.btn.big{height:26px;font-size:11.5px}
+.hint{font-size:11.5px;color:#767676;line-height:17px}
+.row{display:flex;align-items:center}
+.st{font-size:15px;font-weight:700}
+.chips{display:flex;gap:8px;margin-bottom:9px}
+.chip{height:28px;padding:0 14px;border-radius:3px;border:1px solid #C9DDF7;color:#1E6FFA;font-size:12px;display:flex;align-items:center}
+.chip.on{background:#0555E1;border-color:#0555E1;color:#fff}
+.sel{height:26px;width:112px;border:1px solid #C9DDF7;border-radius:3px;font-size:12px;display:flex;align-items:center;padding:0 8px;color:#343C4C;background:#fff;justify-content:space-between}
+.grid{display:flex;flex-wrap:wrap;margin-top:10px}
+.tile{width:196px;margin:0 12px 12px 0;border-radius:5px;border:1px solid #D2E2FE;background:#E6EFFE;overflow:hidden}
+.tile img{width:100%;height:104px;object-fit:cover;display:block}
+.tname{font-size:12.5px;font-weight:700;margin:7px 8px 0;line-height:15px;height:30px;overflow:hidden}
+.tmeta{font-size:11px;color:#8C8C8C;margin:3px 8px 8px}
+.cover{width:240px;height:135px;object-fit:cover;border-radius:5px;border:1px solid #D2E2FE;display:block}
+.shots{display:flex;gap:6px;margin-top:6px}
+.shots img{width:74px;height:44px;object-fit:cover;border-radius:4px;border:1px solid #D2E2FE}
+.detail{display:flex;gap:16px}
+.dcol{flex:1;min-width:0}
+.req{height:26px;padding:0 12px;border-radius:3px;border:1px solid #C9DDF7;color:#1E6FFA;font-size:11.5px;display:inline-flex;align-items:center;margin:0 6px 6px 0}
+.file{display:flex;align-items:center;margin-bottom:6px}
+.fn{font-size:11.5px;color:#767676;flex:1;min-width:0;word-break:break-all;margin-right:8px}
+</style></head><body><div class="win"><div class="title"><div class="logo">BB+ 启动器</div><div class="tip">Baldi's Basics Plus Launcher</div><div class="cap"><span>—</span><span>✕</span></div></div>
+<div class="body"><div class="side">
+<div class="grp">启动</div>
+<div class="item"><div class="ic">▶</div><div class="tx">启动</div></div>
+<div class="item"><div class="ic">↓</div><div class="tx">下载</div></div>
+<div class="grp two">工具</div>
+<div class="item"><div class="ic">▤</div><div class="tx">存档</div></div>
+<div class="item on"><div class="bar"></div><div class="ic">▦</div><div class="tx">模组</div></div>
+<div class="grp two">其它</div>
+<div class="item"><div class="ic">⚙</div><div class="tx">设置</div></div>
+<div class="item"><div class="ic">i</div><div class="tx">关于</div></div>
+<div class="ver">版本 1.0.0</div>
+</div><div class="main">
+<h1>模组</h1>
+
+<div class="card"><div class="ct">模组环境</div>
+<div class="row"><div class="st">BepInEx 已安装</div><div class="btn">重新检测</div><div class="btn">BepInEx 下载</div><div class="btn">打开 plugins</div></div>
+<div class="hint" style="margin-top:6px">游戏启动时会自动加载 plugins 里的插件；下载的模组解压进去就行。</div>
+<div class="hint" style="color:#A6A6A6;margin-top:4px">插件目录：D:\Steam\steamapps\common\Baldi's Basics Plus\BepInEx\plugins</div></div>
+
+<div class="card"><div class="ct">香蕉网模组</div>
+<div class="chips"><div class="chip on">Baldi's Basics Plus</div><div class="chip">Classic / BBCR</div></div>
+<div class="row"><div class="sel"><span>默认排序</span><span>▾</span></div><div class="btn big">刷新</div><div class="btn big">打开下载目录</div>
+<div class="hint" style="margin-left:12px">共 15 个，点封面看详情</div></div>
+<div class="grid"><div class="tile"><img src="file:///home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/741206_daf1b21bbc.jpg"><div class="tname">Store Pack</div><div class="tmeta">v1.5.0.0 · 下载 5814</div></div><div class="tile"><img src="file:///home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/701134_fb3feb74f3.jpg"><div class="tname">Aqua in Baldi's Basics Plus</div><div class="tmeta">v2 · 下载 921</div></div><div class="tile"><img src="file:///home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/668729_1730fd9189.jpg"><div class="tname">NPC Level Types</div><div class="tmeta">v2.5 · 下载 1302</div></div><div class="tile"><img src="file:///home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/741200_9772c1d17f.jpg"><div class="tname">Shopkeeper API</div><div class="tmeta">v1.5 · 下载 4407</div></div><div class="tile"><img src="file:///home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/701014_424b53a430.jpg"><div class="tname">Baldi's Basics Plus: Corrupted REVENGE</div><div class="tmeta">v1.2c · 下载 663</div></div><div class="tile"><img src="file:///home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/519958_bdb07658d5.jpg"><div class="tname">Fresh Beautiful Baldi's Basics Plus</div><div class="tmeta">v5.0.1.1 · 下载 2071</div></div><div class="tile"><img src="file:///home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/756379_5fc34f1f9a.jpg"><div class="tname">Pinks School!</div><div class="tmeta">下载 214</div></div><div class="tile"><img src="file:///home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/756374_765729bc6a.jpg"><div class="tname">The creator deleted it so now im reposting</div><div class="tmeta">ve · 下载 59</div></div></div>
+</div>
+</div></div></div></body></html>

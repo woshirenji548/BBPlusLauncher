@@ -19,6 +19,9 @@ namespace BBPlusLauncher.Pages
 
         public void Refresh()
         {
+            // 记录插件写下的局先并进来，再展示
+            try { PlayRecords.ImportAuto(); } catch { }
+
             _items = PlayRecords.Load(30);
             ListRecords.ItemsSource = null;
             ListRecords.ItemsSource = _items;
@@ -27,6 +30,7 @@ namespace BBPlusLauncher.Pages
                 ? "这一局还在玩：" + PlayRecords.Current.Start.ToString("HH:mm") + " 开始，退出游戏后自动结算。"
                 : "当前没有正在进行的游戏。";
             if (_items.Count > 0 && _selected == null) ListRecords.SelectedIndex = 0;
+            UpdatePluginStatus();
         }
 
         private void ListRecords_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -139,6 +143,38 @@ namespace BBPlusLauncher.Pages
         private void BtnRefresh_Click(object sender, EventArgs e)
         {
             Refresh();
+        }
+
+        private void BtnPluginInstall_Click(object sender, EventArgs e)
+        {
+            string msg = RecordPluginInstaller.EnsureInstalled(force: true);
+            UpdatePluginStatus();
+            MessageBox.Show(msg, "记录插件", MessageBoxButton.OK,
+                RecordPluginInstaller.IsInstalled ? MessageBoxImage.Information : MessageBoxImage.Warning);
+        }
+
+        private void BtnPluginCheck_Click(object sender, EventArgs e)
+        {
+            UpdatePluginStatus();
+        }
+
+        /// <summary>右下那块「记录插件」状态文字。</summary>
+        private void UpdatePluginStatus()
+        {
+            if (TxtPlugin == null) return;
+            if (string.IsNullOrEmpty(RecordPluginInstaller.GameDir))
+            {
+                TxtPlugin.Text = "记录插件：还没设置游戏目录，先到「设置」里选游戏本体文件夹。";
+                return;
+            }
+            if (!RecordPluginInstaller.HasLoader)
+            {
+                TxtPlugin.Text = "记录插件：游戏目录里没有 BepInEx（模组加载器）。装好加载器后点「安装/更新记录插件」，就会自动往 BepInEx\\plugins 里放一份，游戏内自动记录时长。";
+                return;
+            }
+            TxtPlugin.Text = RecordPluginInstaller.IsInstalled
+                ? "记录插件：已装好，游戏退出后这一局会自动出现在上面的列表里（时长自动，种子/死亡仍需手填）。"
+                : "记录插件：检测到 BepInEx，还没装插件，点右边按钮一键装。";
         }
     }
 }

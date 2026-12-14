@@ -98,6 +98,38 @@ namespace BBPlusLauncher.Core
             return null;
         }
 
+        /// <summary>本机有没有 Python 3（模组接口就是靠它跑的）。</summary>
+        public static bool HasPython => FindPython() != null;
+
+        /// <summary>Python 安装包放在 GitHub Release 里，链接固定。</summary>
+        public const string PythonInstallerUrl =
+            "https://github.com/woshirenji548/BBPlusLauncher/releases/latest/download/python-installer.exe";
+
+        /// <summary>把 Python 安装包下下来并拉起安装程序（用户点下一步就行）。</summary>
+        public static async Task<string> InstallPythonAsync(IProgress<string> progress = null)
+        {
+            try
+            {
+                Directory.CreateDirectory(ToolsDir);
+                string target = Path.Combine(ToolsDir, "python-installer.exe");
+                if (progress != null) progress.Report("正在从 GitHub 下载 Python 安装包…");
+                byte[] bytes = await Http.GetByteArrayAsync(PythonInstallerUrl).ConfigureAwait(false);
+                File.WriteAllBytes(target, bytes);
+                if (progress != null) progress.Report("下载完成，正在启动安装程序…");
+                Process.Start(new ProcessStartInfo(target)
+                {
+                    UseShellExecute = true,
+                    Arguments = "/passive InstallAllUsers=0 PrependPath=1 Include_test=0"
+                });
+                return target;
+            }
+            catch (Exception ex)
+            {
+                _lastError = "下载 Python 安装包失败：" + ex.Message + "（也可以手动去 GitHub Release 下 python-installer.exe）";
+                return null;
+            }
+        }
+
         private static bool IsUp()
         {
             try

@@ -194,6 +194,87 @@ namespace BBPlusLauncher.Core
             return list;
         }
 
+        /// <summary>
+        /// 把记录插件（BBRecordPlugin）写在 records\auto 下的局记录并进来。
+        /// 只补启动器自己没有的：同一局（id 相同）只算一次。
+        /// </summary>
+        public static int ImportAuto()
+        {
+            string dir = RecordPluginInstaller.AutoDir;
+            if (!Directory.Exists(dir)) return 0;
+
+            int added = 0;
+            var cfg = Config.Current;
+            foreach (string path in Directory.GetFiles(dir, "s_*.json"))
+            {
+                try
+                {
+                    using (var doc = JsonDocument.Parse(File.ReadAllText(path)))
+                    {
+                        var root = doc.RootElement;
+                        string pid = Str(root, "id");
+                        if (string.IsNullOrEmpty(pid)) continue;
+
+                        string rid = "auto_" + pid;
+                        if (File.Exists(Path.Combine(Dir, rid + ".json"))) continue;
+
+                        DateTime start = ParseTime(Str(root, "start"));
+                        if (start == default(DateTime)) continue;
+
+                        DateTime end = ParseTime(Str(root, "end"));
+                        double sec = 0;
+                        JsonElement v;
+                        if (root.TryGetProperty("seconds", out v) && v.ValueKind == JsonValueKind.Number) sec = v.GetDouble();
+
+                        // 还在玩（没有 end）的这局不并进来，等游戏退出后再导
+                        if (end == default(DateTime)) continue;
+
+                        var profile = GameCatalog.Get(cfg.ActiveGame);
+                        var rec = new PlayRecord
+                        {
+                            Id = rid,
+                            Start = start,
+                            End = end,
+                            Minutes = Math.Round(sec / 60.0, 1),
+                            GameKey = cfg.ActiveGame,
+                            GameName = profile == null ? cfg.ActiveGame : profile.ShortName,
+                            Notes = "记录插件自动记录"
+                        };
+                        Save(rec);
+                        added++;
+                    }
+                }
+                catch
+                {
+                    // 单条坏掉不影响别的
+                }
+            }
+
+            if (added > 0) Logger.Write("从记录插件并进来 " + added + " 局。");
+            return added;
+        }
+
+        private static string Str(JsonElement root, string name)
+        {
+            JsonElement v;
+            if (root.TryGetProperty(name, out v) && v.ValueKind == JsonValueKind.String) return v.GetString();
+            return null;
+        }
+
+        private static DateTime ParseTime(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return default(DateTime);
+            try
+            {
+                return DateTime.ParseExact(text, "yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture);
+            }
+            catch
+            {
+                try { return DateTime.Parse(text, CultureInfo.InvariantCulture); }
+                catch { return default(DateTime); }
+            }
+        }
+
         public static void Delete(PlayRecord rec)
         {
             try

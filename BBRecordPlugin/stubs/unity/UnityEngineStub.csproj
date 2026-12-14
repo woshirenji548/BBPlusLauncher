@@ -6,9 +6,5 @@
     <Nullable>disable</Nullable>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <DebugType>none</DebugType>
-    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="UnityStub.cs" />
-  </ItemGroup>
 </Project>

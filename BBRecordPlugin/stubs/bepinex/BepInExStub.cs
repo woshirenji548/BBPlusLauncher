@@ -20,7 +20,26 @@ namespace BepInEx
         }
     }
 
+    [AttributeUsage(AttributeTargets.Class, AllowMultiple = true)]
+    public class BepInDependency : Attribute
+    {
+        public BepInDependency(string DependencyGUID) { }
+    }
+
     public abstract class BaseUnityPlugin : UnityEngine.MonoBehaviour
     {
+    }
+}
+
+namespace BepInEx.Logging
+{
+    public class ManualLogSource
+    {
+        public void Log(object data) { }
+        public void LogInfo(object data) { }
+        public void LogMessage(object data) { }
+        public void LogWarning(object data) { }
+        public void LogError(object data) { }
+        public void LogDebug(object data) { }
     }
 }
