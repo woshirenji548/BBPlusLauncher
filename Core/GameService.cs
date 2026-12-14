@@ -39,24 +39,34 @@ namespace BBPlusLauncher.Core
             {
                 if (string.IsNullOrWhiteSpace(dir) || !Directory.Exists(dir)) return null;
 
+                // 先把崩溃报告器之类排掉，剩下的都算候选
+                var files = Directory.GetFiles(dir, "*.exe", SearchOption.TopDirectoryOnly)
+                    .Where(f =>
+                    {
+                        string n = Path.GetFileName(f).ToLowerInvariant();
+                        return !n.Contains("crashhandler") && !n.Contains("unitycrash");
+                    })
+                    .ToArray();
+                if (files.Length == 0) return null;
+
+                // 1) 配置文件里记下的那个名字
                 string preferred = profile != null ? profile.ExeName : GameFolderName;
                 var exact = Path.Combine(dir, preferred + ".exe");
                 if (File.Exists(exact)) return exact;
 
-                var loose = Path.Combine(dir, GameFolderName + ".exe");
-                if (File.Exists(loose)) return loose;
+                // 2) 名字带 baldi 的：Baldi's Basics Plus.exe、BALDI.exe、Baldi.exe 全都认
+                //    汉化 / 整合包经常把主程序改名成 BALDI.exe 或者干脆用别的名字
+                var byName = files.FirstOrDefault(f =>
+                        Path.GetFileName(f).ToLowerInvariant().Contains("baldi"));
+                if (byName != null) return byName;
 
-                var files = Directory.GetFiles(dir, "*.exe", SearchOption.TopDirectoryOnly);
-                var hit = files.FirstOrDefault(f =>
-                {
-                    string n = Path.GetFileName(f).ToLowerInvariant();
-                    return n.Contains("baldi") && !n.Contains("crashhandler");
-                });
-                if (hit != null) return hit;
+                // 3) 旁边有同名 `_Data` 文件夹的，这是 Unity 打包出来的最硬证据
+                var byData = files.FirstOrDefault(f =>
+                        Directory.Exists(Path.Combine(dir, Path.GetFileNameWithoutExtension(f) + "_Data")));
+                if (byData != null) return byData;
 
-                // 兜底：目录里只有一个 exe 时也认
-                var guess = files.FirstOrDefault(f => !Path.GetFileName(f).ToLowerInvariant().Contains("crashhandler"));
-                return guess;
+                // 4) 兜底：目录里就一个 exe 时也认
+                return files.Length == 1 ? files[0] : null;
             }
             catch
             {

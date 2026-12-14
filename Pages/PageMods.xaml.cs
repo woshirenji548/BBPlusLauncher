@@ -77,11 +77,18 @@ namespace BBPlusLauncher.Pages
             RefreshWatch(gameDir);
         }
 
-        /// <summary>Python 那一行：没装模组接口就起不来，这里直接给装。</summary>
-        private void RefreshPython()
+        /// <summary>
+        /// Python 那一行：没装模组接口就起不来，这里直接给装。
+        /// 探测放到后台线程做——Windows 上 python.exe 可能是商店占位程序，
+        /// 同步探测会卡死界面（旧版就是这个原因在模组页「直接卡死」）。
+        /// </summary>
+        private async void RefreshPython()
         {
             if (TxtPython == null) return;
-            TxtPython.Text = ModBrowser.HasPython
+            if (!ModBrowser.HasPython) TxtPython.Text = "Python：正在检测…";
+            bool ok = await ModBrowser.HasPythonAsync();
+            if (TxtPython == null) return;
+            TxtPython.Text = ok
                 ? "Python：已安装，香蕉网模组页能正常加载。"
                 : "Python：没检测到。模组页靠 Python 脚本抓香蕉网，不装会打不开。点右边按钮会自动从 GitHub 下载安装包（安装时保持默认下一步即可）。";
         }
@@ -97,7 +104,8 @@ namespace BBPlusLauncher.Pages
                     MessageBox.Show(ModBrowser.LastError, "安装 Python", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
-                TxtPython.Text = "Python：安装程序已启动，装完点「重新检测」。";
+                ModBrowser.ResetPythonCache();
+                TxtPython.Text = "Python：安装程序已启动，装完点「重新检测」或「检查环境」。";
             }
             catch (Exception ex)
             {
@@ -217,10 +225,12 @@ namespace BBPlusLauncher.Pages
             Refresh();
         }
 
-        private void BtnCheckEnv_Click(object sender, EventArgs e)
+        private async void BtnCheckEnv_Click(object sender, EventArgs e)
         {
+            ModBrowser.ResetPythonCache();
             Refresh();
-            Logger.Write("已重新检测模组环境。");
+            bool ok = await ModBrowser.HasPythonAsync();
+            Logger.Write("已重新检测模组环境。Python：" + (ok ? "有" : "没有"));
         }
 
         private void BtnOpenPlugins_Click(object sender, EventArgs e)

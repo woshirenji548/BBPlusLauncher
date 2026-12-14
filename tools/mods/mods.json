@@ -1,0 +1,589 @@
+{
+  "lists": {
+    "bbplus|default|1": {
+      "_ts": 1797171948,
+      "items": [
+        {
+          "id": 741206,
+          "name": "Store Pack",
+          "version": "",
+          "url": "https://gamebanana.com/mods/741206",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6afa0d922ce2f.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6afa0d922ce2f.jpg",
+          "like": 10,
+          "views": 911,
+          "date": 1797171067,
+          "has_files": true,
+          "submitter": "Mimicry like from Times",
+          "category": "Plug-ins"
+        },
+        {
+          "id": 701134,
+          "name": "Aqua in Baldi's Basics Plus",
+          "version": "2",
+          "url": "https://gamebanana.com/mods/701134",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6a74d667b3de5.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6a74d667b3de5.jpg",
+          "like": 9,
+          "views": 3331,
+          "date": 1797170686,
+          "has_files": true,
+          "submitter": "Mimicry like from Times",
+          "category": "Plug-ins"
+        },
+        {
+          "id": 668729,
+          "name": "NPC Level Types",
+          "version": "2.5",
+          "url": "https://gamebanana.com/mods/668729",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/69dae03ec82e9.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/69dae03ec82e9.jpg",
+          "like": 8,
+          "views": 3906,
+          "date": 1797170541,
+          "has_files": true,
+          "submitter": "Mimicry like from Times",
+          "category": "Plug-ins"
+        },
+        {
+          "id": 741200,
+          "name": "Shopkeeper API",
+          "version": "1.5",
+          "url": "https://gamebanana.com/mods/741200",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6afa0a74bf68f.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6afa0a74bf68f.jpg",
+          "like": 6,
+          "views": 903,
+          "date": 1797170847,
+          "has_files": true,
+          "submitter": "Mimicry like from Times",
+          "category": "Plug-ins"
+        },
+        {
+          "id": 701014,
+          "name": "(0.14.X) Baldi's Basics Plus: Corrupted REVENGE",
+          "version": "1.2c",
+          "url": "https://gamebanana.com/mods/701014",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6a745da2c8d85.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6a745da2c8d85.jpg",
+          "like": 17,
+          "views": 4764,
+          "date": 1797126247,
+          "has_files": true,
+          "submitter": "DeNcHk",
+          "category": "Textures"
+        },
+        {
+          "id": 519958,
+          "name": "(0.14.X)Fresh Beautiful Baldi's Basics Plus",
+          "version": "5.0.1.1",
+          "url": "https://gamebanana.com/mods/519958",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6a42a093c2530.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6a42a093c2530.jpg",
+          "like": 33,
+          "views": 27243,
+          "date": 1797110405,
+          "has_files": true,
+          "submitter": "Valentin Pellegrino",
+          "category": "Textures"
+        },
+        {
+          "id": 756379,
+          "name": "Pinks School!",
+          "version": "",
+          "url": "https://gamebanana.com/mods/756379",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1ea8df9af6c.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1ea8df9af6c.jpg",
+          "like": 0,
+          "views": 0,
+          "date": 1797171484,
+          "has_files": true,
+          "submitter": "jumpymarvin",
+          "category": "Levels"
+        },
+        {
+          "id": 756374,
+          "name": "The creator deleted it so now im reposting",
+          "version": "e",
+          "url": "https://gamebanana.com/mods/756374",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1ea6f4768fc.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1ea6f4768fc.jpg",
+          "like": 0,
+          "views": 0,
+          "date": 1797171033,
+          "has_files": true,
+          "submitter": "jumpymarvin",
+          "category": "Textures"
+        },
+        {
+          "id": 756238,
+          "name": "Mountain Dew BSodas",
+          "version": "",
+          "url": "https://gamebanana.com/mods/756238",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1e4a0c78ff4.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1e4a0c78ff4.jpg",
+          "like": 0,
+          "views": 21,
+          "date": 1797147498,
+          "has_files": true,
+          "submitter": "DiezePenser|MLG & MLP",
+          "category": "Textures"
+        },
+        {
+          "id": 692904,
+          "name": "(0.14.X) Patched And Latched",
+          "version": "V3",
+          "url": "https://gamebanana.com/mods/692904",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6a5138bdabb9a.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6a5138bdabb9a.jpg",
+          "like": 25,
+          "views": 11312,
+          "date": 1797080758,
+          "has_files": true,
+          "submitter": "blitzo_228",
+          "category": "Plug-ins"
+        },
+        {
+          "id": 734927,
+          "name": "Netrodash stupidhouse plus",
+          "version": "1.781",
+          "url": "https://gamebanana.com/mods/734927",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6ae6d06896659.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6ae6d06896659.jpg",
+          "like": 0,
+          "views": 708,
+          "date": 1797131524,
+          "has_files": true,
+          "submitter": "Larperloon",
+          "category": "Textures"
+        },
+        {
+          "id": 756120,
+          "name": "C.R.A.Z.Y",
+          "version": "",
+          "url": "https://gamebanana.com/mods/756120",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1dfeee73793.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1dfeee73793.jpg",
+          "like": 0,
+          "views": 52,
+          "date": 1797127989,
+          "has_files": true,
+          "submitter": "yyyfffudd",
+          "category": "Levels"
+        },
+        {
+          "id": 756006,
+          "name": "My Schoolhouse!",
+          "version": "v1.0",
+          "url": "https://gamebanana.com/mods/756006",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1db5a3eb22f.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1db5a3eb22f.jpg",
+          "like": 0,
+          "views": 35,
+          "date": 1797116537,
+          "has_files": true,
+          "submitter": "GreyPlayz15",
+          "category": "Levels"
+        },
+        {
+          "id": 706428,
+          "name": "(0.14.X) It's Baldi Time: Reworked! [War/Lap5]",
+          "version": "0.3.4.0",
+          "url": "https://gamebanana.com/mods/706428",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1d3fe495ecd.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1d3fe495ecd.jpg",
+          "like": 27,
+          "views": 12887,
+          "date": 1797079271,
+          "has_files": true,
+          "submitter": "Ganaisthere",
+          "category": "Plug-ins"
+        },
+        {
+          "id": 707131,
+          "name": "[Beta] Max Exrta Content [0.14.7]",
+          "version": "beta 3.8",
+          "url": "https://gamebanana.com/mods/707131",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b19202a2719d.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b19202a2719d.jpg",
+          "like": 7,
+          "views": 3941,
+          "date": 1797069074,
+          "has_files": true,
+          "submitter": "Maximski24",
+          "category": "Plug-ins"
+        }
+      ]
+    },
+    "bbc|new|1": {
+      "_ts": 1797175501,
+      "items": [
+        {
+          "id": 756424,
+          "name": "Dese v2",
+          "version": "V2",
+          "url": "https://gamebanana.com/mods/756424",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1eb3ea57454.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1eb3ea57454.jpg",
+          "like": 0,
+          "views": 0,
+          "date": 1797174456,
+          "has_files": true,
+          "submitter": "polotin Pro67",
+          "category": "Game Files"
+        },
+        {
+          "id": 756387,
+          "name": "All add-ons for the X version of Baldi's Basics Ar",
+          "version": "0.1.X",
+          "url": "https://gamebanana.com/mods/756387",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1ea954cc27f.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1ea954cc27f.jpg",
+          "like": 0,
+          "views": 6,
+          "date": 1797172217,
+          "has_files": true,
+          "submitter": "ART-ARTEMA_rus",
+          "category": "Game Files"
+        },
+        {
+          "id": 756382,
+          "name": "Doki Doki's Basics in Education and Literature",
+          "version": "",
+          "url": "https://gamebanana.com/mods/756382",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1ea942b8926.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1ea942b8926.jpg",
+          "like": 0,
+          "views": 12,
+          "date": 1797171725,
+          "has_files": true,
+          "submitter": "canyons",
+          "category": "Code Modifications"
+        },
+        {
+          "id": 756363,
+          "name": "37 Thirty Seven v2.0 New Update",
+          "version": "2.0",
+          "url": "https://gamebanana.com/mods/756363",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1e9e162f94e.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1e9e162f94e.jpg",
+          "like": 0,
+          "views": 15,
+          "date": 1797169331,
+          "has_files": true,
+          "submitter": "Prometium123_itzzyy",
+          "category": "Game Files"
+        },
+        {
+          "id": 756356,
+          "name": "Only in Ohio (Baldi's Basics Mod)",
+          "version": "",
+          "url": "https://gamebanana.com/mods/756356",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1e859990a25.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1e859990a25.jpg",
+          "like": 0,
+          "views": 24,
+          "date": 1797168331,
+          "has_files": true,
+          "submitter": "timomomomo",
+          "category": "Game Files"
+        },
+        {
+          "id": 756345,
+          "name": "Googolplexian to the power of 2",
+          "version": "1",
+          "url": "https://gamebanana.com/mods/756345",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1e87ace6b78.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1e87ace6b78.jpg",
+          "like": 0,
+          "views": 25,
+          "date": 1797166615,
+          "has_files": true,
+          "submitter": "JozekStroszoskiRadziecki",
+          "category": "Game Files"
+        },
+        {
+          "id": 756335,
+          "name": "Education and Learning",
+          "version": "1.00",
+          "url": "https://gamebanana.com/mods/756335",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1e9077c133d.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1e9077c133d.jpg",
+          "like": 0,
+          "views": 17,
+          "date": 1797165295,
+          "has_files": true,
+          "submitter": "the238braodcasts",
+          "category": "Game Files"
+        },
+        {
+          "id": 756277,
+          "name": "9-1 (NINE MINUS ONE)",
+          "version": "v1,1",
+          "url": "https://gamebanana.com/mods/756277",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1e63deddc2e.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1e63deddc2e.jpg",
+          "like": 1,
+          "views": 55,
+          "date": 1797155931,
+          "has_files": true,
+          "submitter": "Omegaa3",
+          "category": "Game Files"
+        },
+        {
+          "id": 756254,
+          "name": "Me Gusta El Chocolate in Unity",
+          "version": "1.0",
+          "url": "https://gamebanana.com/mods/756254",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1e539035346.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1e539035346.jpg",
+          "like": 0,
+          "views": 36,
+          "date": 1797150127,
+          "has_files": true,
+          "submitter": "AdamgamerYT",
+          "category": "Game Files"
+        },
+        {
+          "id": 756248,
+          "name": "Baldi basic super duper fast mod menu but huss uss",
+          "version": "1.4.3",
+          "url": "https://gamebanana.com/mods/756248",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1e52707d8ea.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1e52707d8ea.jpg",
+          "like": 0,
+          "views": 44,
+          "date": 1797149345,
+          "has_files": true,
+          "submitter": "baldimod124",
+          "category": "Game Files"
+        },
+        {
+          "id": 756242,
+          "name": "HUSS",
+          "version": "1",
+          "url": "https://gamebanana.com/mods/756242",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1e4d62dd823.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1e4d62dd823.jpg",
+          "like": 2,
+          "views": 94,
+          "date": 1797148182,
+          "has_files": true,
+          "submitter": "LARPBG_35",
+          "category": "Game Files"
+        },
+        {
+          "id": 756087,
+          "name": "Manguito´s Basics",
+          "version": "v1.0",
+          "url": "https://gamebanana.com/mods/756087",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1df1ac06647.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1df1ac06647.jpg",
+          "like": 0,
+          "views": 40,
+          "date": 1797124719,
+          "has_files": true,
+          "submitter": "Mr.Dreamzinho Games",
+          "category": "Game Files"
+        },
+        {
+          "id": 756068,
+          "name": "The Prototype version",
+          "version": "",
+          "url": "https://gamebanana.com/mods/756068",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1de940cded2.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1de940cded2.jpg",
+          "like": 2,
+          "views": 141,
+          "date": 1797122856,
+          "has_files": true,
+          "submitter": "numberhater3333",
+          "category": "Game Files"
+        },
+        {
+          "id": 756061,
+          "name": "Flood's Fantastic Magical Arcade Christmas Edition",
+          "version": "1.0",
+          "url": "https://gamebanana.com/mods/756061",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1dde25acfcb.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1dde25acfcb.jpg",
+          "like": 0,
+          "views": 50,
+          "date": 1797122054,
+          "has_files": true,
+          "submitter": "rede3",
+          "category": "Game Files"
+        },
+        {
+          "id": 756027,
+          "name": "SQRT of 64 (migth not be possible)",
+          "version": "V1",
+          "url": "https://gamebanana.com/mods/756027",
+          "thumb": "https://images.gamebanana.com/img/ss/mods/6b1dd6d051ee5.jpg",
+          "image": "https://images.gamebanana.com/img/ss/mods/6b1dd6d051ee5.jpg",
+          "like": 0,
+          "views": 40,
+          "date": 1797118552,
+          "has_files": true,
+          "submitter": "Iker_keki10",
+          "category": "Game Files"
+        }
+      ]
+    }
+  },
+  "details": {
+    "741206": {
+      "_ts": 1797175494,
+      "data": {
+        "id": 741206,
+        "name": "Store Pack",
+        "version": "1.5.0.0",
+        "url": "https://gamebanana.com/mods/741206",
+        "game": "Baldi's Basics Plus",
+        "category": "Plug-ins",
+        "submitter": "Mimicry like from Times",
+        "images": [
+          "https://images.gamebanana.com/img/ss/mods/6afa0d922ce2f.jpg",
+          "https://images.gamebanana.com/img/ss/mods/6afa0d985f19f.jpg",
+          "https://images.gamebanana.com/img/ss/mods/6afa0d9969ea7.jpg",
+          "https://images.gamebanana.com/img/ss/mods/6afa0d9973e33.jpg"
+        ],
+        "local_images": [
+          "/home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/741206_daf1b21bbc.jpg",
+          "/home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/741206_b3371c8a14.jpg",
+          "/home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/741206_33c69c4d93.jpg",
+          "/home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/741206_a5fd9a65a1.jpg"
+        ],
+        "requires": [
+          {
+            "name": "MTM API",
+            "url": "https://gamebanana.com/mods/383711",
+            "id": 383711
+          },
+          {
+            "name": "Shopkeeper API",
+            "url": "https://gamebanana.com/mods/741200",
+            "id": 741200
+          }
+        ],
+        "advanced_requirements": false,
+        "files": [
+          {
+            "id": 1933622,
+            "name": "storepackchalkupdate.zip",
+            "version": "1.5.0.0",
+            "size": 6237496,
+            "download_url": "https://gamebanana.com/dl/1933622",
+            "note": "Most recommended version of this mod"
+          }
+        ],
+        "archived_files": [
+          {
+            "id": 1890990,
+            "name": "storepack_shopkeeperapiexamples.zip",
+            "version": "1.0.0.0"
+          }
+        ],
+        "download_url": "https://gamebanana.com/mods/download/741206",
+        "downloads": 178,
+        "like": 10,
+        "views": 939,
+        "credits": [
+          {
+            "name": "Mimicry like from Times",
+            "role": "Made the mod",
+            "avatar": "https://images.gamebanana.com/img/av/67841d4e26b94.png"
+          },
+          {
+            "name": "Thumbly",
+            "role": "While the thumbnail hasn't been made yet I'm crediting him now so I don't have to add him later",
+            "avatar": "https://images.gamebanana.com/img/av/694fa402e8e96.png"
+          },
+          {
+            "name": "Pannichamakes",
+            "role": "Being in this pack",
+            "avatar": "https://images.gamebanana.com/img/av/6af44d3b47088.png"
+          },
+          {
+            "name": "EnderChap",
+            "role": "Voicing Ms. Thought",
+            "avatar": "https://images.gamebanana.com/img/av/6940125deb0a1.png"
+          }
+        ],
+        "text": "Hi this is the hit store pack, example mod for the shopkeeper API.\n\ntags: \"facultyrelated\" - used for items, \"StorePlugin_YTPRelatedSticker\" - used for stickers (that aren't bonus stickers \n\nWhat is in this mod (Recommended to read after playing through it once)\n1. Ms. Thought - Normal weight = 100 - The items on display to the left are the items which she want from you, clicking on the item while having the same item selected will sell it to her, and you get the YTPs listed below the item. To the right, there's also 3 You Thought Packs and 6 Bonus Packs, which you can buy. Doesn't sell maps or glue sticks. Doesn't like going on field trips. Doesn't restock\n2. Johnster - Normal weight = 30 - Just Johnny but sells each item with a 75% discount, and also doesn't sell maps or glue sticks.\n3. Faculty Store - Normal weight = 75 - Sells items with the tags \"technology\", \"facultyrelated\", or \"clothing\". Doesn't sell stickers, or glue sticks. Doesn't go on field trips (Note that if you decide to place him in a level, then you will need to make sure that at least some shop items have a weight above of 0.)\n4. Pannicha - Normal weight = 50 - Sells items that originally were priced at 750 YTPS",
+        "modified": 1797170955
+      }
+    },
+    "756238": {
+      "_ts": 1797175023,
+      "data": {
+        "id": 756238,
+        "name": "Mountain Dew BSodas",
+        "version": "",
+        "url": "https://gamebanana.com/mods/756238",
+        "game": "Baldi's Basics Plus",
+        "category": "Textures",
+        "submitter": "DiezePenser|MLG & MLP",
+        "images": [
+          "https://images.gamebanana.com/img/ss/mods/6b1e4a0c78ff4.jpg",
+          "https://images.gamebanana.com/img/ss/mods/6b1e4a3ebf2f3.jpg",
+          "https://images.gamebanana.com/img/ss/mods/6b1e4a3eee4f9.jpg",
+          "https://images.gamebanana.com/img/ss/mods/6b1e4a3f10527.jpg"
+        ],
+        "local_images": [
+          "/home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/756238_39279adecb.jpg",
+          "/home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/756238_b25a1def6a.jpg",
+          "/home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/756238_caf5622e3e.jpg",
+          "/home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/756238_a1f370e91e.jpg"
+        ],
+        "requires": [
+          {
+            "name": "BepInex",
+            "url": "https://github.com/BepInEx/BepInEx/releases",
+            "id": null
+          },
+          {
+            "name": "BB+ Texture Packs",
+            "url": "https://gamebanana.com/mods/482089",
+            "id": 482089
+          },
+          {
+            "name": "BB+ Dev Api",
+            "url": "https://gamebanana.com/mods/383711",
+            "id": 383711
+          }
+        ],
+        "advanced_requirements": false,
+        "files": [
+          {
+            "id": 1933192,
+            "name": "mountain_dew_f7880.rar",
+            "version": "",
+            "size": 183515,
+            "download_url": "https://gamebanana.com/dl/1933192",
+            "note": ""
+          }
+        ],
+        "archived_files": [],
+        "download_url": "https://gamebanana.com/mods/download/756238",
+        "downloads": 3,
+        "like": 0,
+        "views": 22,
+        "credits": [
+          {
+            "name": "DiezePenser|MLG & MLP",
+            "role": "Texture Pack creator",
+            "avatar": "https://images.gamebanana.com/img/av/688799be588bc.jpg"
+          },
+          {
+            "name": "MissingTextureMeow101",
+            "role": "BB+ Texture Packs creator",
+            "avatar": "https://images.gamebanana.com/img/av/5ccccce88a5eb.png"
+          }
+        ],
+        "text": "Mountain Dew as BSodas texture pack\n(the 0.3.5 HUD in the screenshots-is a mod,it works on the 0.14 versions)",
+        "modified": 1797147498
+      }
+    }
+  }
+}

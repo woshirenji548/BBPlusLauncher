@@ -195,14 +195,14 @@ namespace BBPlusLauncher.Pages
         {
             var dialog = new Microsoft.Win32.OpenFolderDialog
             {
-                Title = "选择 Baldi's Basics Plus 安装目录",
+                Title = "选择游戏安装目录（含主程序的文件夹）",
                 Multiselect = false
             };
             if (dialog.ShowDialog() != true) return;
 
             if (!GameService.IsGameDir(dialog.FolderName))
             {
-                MessageBox.Show("这个文件夹里没有找到游戏主程序。\n请选择包含 Baldi's Basics Plus.exe 的目录。",
+                MessageBox.Show("这个文件夹里没有找到游戏主程序。\n请选择包含主程序的目录（Baldi's Basics Plus.exe，或汉化/整合包改过名的 BALDI.exe 之类）。",
                     "目录无效", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
