@@ -18,42 +18,57 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: 编译记录插件（先用占位程序集对着签名编译）
-        shell: pwsh
+      - name: 编译（日志全存）
+        shell: bash
         run: |
-          dotnet build BBRecordPlugin/stubs/unity/UnityEngineStub.csproj -c Release -o BBRecordPlugin/stubs/out
-          dotnet build BBRecordPlugin/stubs/bepinex/BepInExStub.csproj -c Release -o BBRecordPlugin/stubs/out
-          dotnet build BBRecordPlugin/BBRecordPlugin.csproj -c Release -o BBRecordPlugin/out
-          Get-ChildItem BBRecordPlugin/out
+          set -o pipefail
+          : > build.log
+          {
+            echo "=== plugin stubs"
+            dotnet build BBRecordPlugin/stubs/unity/UnityEngineStub.csproj -c Release -o BBRecordPlugin/stubs/out
+            dotnet build BBRecordPlugin/stubs/bepinex/BepInExStub.csproj -c Release -o BBRecordPlugin/stubs/out
+            echo "=== plugin"
+            dotnet build BBRecordPlugin/BBRecordPlugin.csproj -c Release -o BBRecordPlugin/out
+            ls -l BBRecordPlugin/out
+            echo "=== launcher"
+            dotnet publish -c Release -r win-x64 --self-contained true \
+              -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true \
+              -p:EnableCompressionInSingleFile=true -p:EnableWindowsTargeting=true -o publish
+            ls -l publish
+          } >> build.log 2>&1
 
-      - name: 编译启动器单文件 exe
-        run: >
-          dotnet publish -c Release -r win-x64 --self-contained true
-          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
-          -p:EnableCompressionInSingleFile=true -p:EnableWindowsTargeting=true -o publish
+      - name: 上传构建日志（无论成败）
+        if: always()
+        shell: bash
+        run: |
+          git config user.name bbplus-bot
+          git config user.email bbplus-bot@users.noreply.github.com
+          git add -f build.log
+          git commit -m "构建日志" || true
+          git push || true
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: BBPlusLauncher-win-x64
-          path: |
-            publish/BBPlusLauncher.exe
-            BBRecordPlugin/out/BBRecordPlugin.dll
-          if-no-files-found: error
+          name: logs
+          path: build.log
 
       - name: 下载 Python 安装包
-        shell: pwsh
+        shell: bash
         run: |
-          Invoke-WebRequest -Uri 'https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe' -OutFile python-installer.exe
-          Get-Item python-installer.exe | Select-Object Length
+          curl -sSL -o python-installer.exe https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe
+          ls -l python-installer.exe
 
       - name: 更新 latest Release
-        shell: pwsh
+        if: success()
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view latest *> $null
-          if ($LASTEXITCODE -eq 0) {
+          if gh release view latest >/dev/null 2>&1; then
             gh release upload latest publish/BBPlusLauncher.exe BBRecordPlugin/out/BBRecordPlugin.dll python-installer.exe --clobber
-          } else {
-            gh release create latest publish/BBPlusLauncher.exe BBRecordPlugin/out/BBRecordPlugin.dll python-installer.exe --title "最新构建" --notes "自动构建的 BB+ 启动器单文件版。下载 BBPlusLauncher.exe 直接双击运行。模组页打不开的话，再下 python-installer.exe 装一下 Python。"
-          }
+          else
+            gh release create latest publish/BBPlusLauncher.exe BBRecordPlugin/out/BBRecordPlugin.dll python-installer.exe \
+              --title "最新构建" \
+              --notes "自动构建的 BB+ 启动器单文件版。模组页打不开就再下 python-installer.exe 装 Python。"
+          fi
