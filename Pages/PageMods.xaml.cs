@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
@@ -59,6 +60,7 @@ namespace BBPlusLauncher.Pages
                 TxtStateDetail.Text = "先到「启动」页设置游戏位置；模组列表照样能看能下，只是不会自动装。";
                 TxtPluginPath.Text = "";
                 RefreshPython();
+                RefreshPlugins();
                 return;
             }
 
@@ -74,6 +76,7 @@ namespace BBPlusLauncher.Pages
             }
             TxtPluginPath.Text = "插件目录：" + GameService.PluginsDir(gameDir);
             RefreshPython();
+            RefreshPlugins();
             RefreshWatch(gameDir);
         }
 
@@ -111,6 +114,278 @@ namespace BBPlusLauncher.Pages
             {
                 MessageBox.Show(ex.Message, "安装 Python", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
+        }
+
+        // ---------------------------------------------------------------- 已安装模组
+
+        private string _pluginFilter = "all";
+        private readonly Dictionary<string, Controls.MyButton> _pluginChips = new Dictionary<string, Controls.MyButton>();
+
+        private void BuildPluginChips()
+        {
+            if (_pluginChips.Count > 0) return;
+            var defs = new[]
+            {
+                new[] { "all", "全部" }, new[] { "enabled", "已启用" },
+                new[] { "disabled", "已禁用" }, new[] { "error", "有报错" },
+            };
+            foreach (var d in defs)
+            {
+                var chip = new Controls.MyButton
+                {
+                    Height = 24,
+                    Width = 74,
+                    TextSize = 11.5,
+                    Margin = new Thickness(0, 0, 8, 6),
+                    Text = d[1]
+                };
+                string key = d[0];
+                chip.Click += (s, e) =>
+                {
+                    _pluginFilter = key;
+                    HighlightPluginChips();
+                    RefreshPlugins();
+                };
+                _pluginChips[key] = chip;
+                PanPluginFilter.Children.Add(chip);
+            }
+            HighlightPluginChips();
+        }
+
+        private void HighlightPluginChips()
+        {
+            foreach (var pair in _pluginChips)
+                pair.Value.ColorType = pair.Key == _pluginFilter
+                    ? Controls.MyButtonColor.Highlight
+                    : Controls.MyButtonColor.Normal;
+        }
+
+        /// <summary>扫一遍 plugins 目录，列出来。</summary>
+        private void RefreshPlugins()
+        {
+            BuildPluginChips();
+            PanPlugins.Children.Clear();
+
+            if (!PluginManager.HasGame)
+            {
+                TxtPluginCount.Text = "还没设置游戏目录";
+                return;
+            }
+
+            var all = PluginManager.Scan();
+            if (all.Count == 0)
+            {
+                TxtPluginCount.Text = "plugins 里还没有模组";
+                return;
+            }
+
+            var shown = all.Where(p =>
+                _pluginFilter == "all" ||
+                (_pluginFilter == "enabled" && p.Enabled) ||
+                (_pluginFilter == "disabled" && !p.Enabled) ||
+                (_pluginFilter == "error" && p.ErrorCount > 0)).ToList();
+
+            int errors = all.Count(p => p.ErrorCount > 0);
+            int off = all.Count(p => !p.Enabled);
+            TxtPluginCount.Text = "共 " + all.Count + " 个模组"
+                                  + (off > 0 ? "，停用 " + off + " 个" : "")
+                                  + (errors > 0 ? "，有 " + errors + " 个在日志里报错" : "");
+
+            if (shown.Count == 0)
+            {
+                PanPlugins.Children.Add(new TextBlock
+                {
+                    Text = "这个筛选下没有模组。",
+                    FontSize = 12,
+                    Foreground = new SolidColorBrush(Color.FromRgb(0x8C, 0x8C, 0x8C)),
+                    Margin = new Thickness(0, 4, 0, 4)
+                });
+                return;
+            }
+
+            foreach (var p in shown) PanPlugins.Children.Add(BuildPluginRow(p));
+        }
+
+        private UIElement BuildPluginRow(PluginEntry p)
+        {
+            bool bad = p.ErrorCount > 0;
+            var row = new Border
+            {
+                CornerRadius = new CornerRadius(4),
+                Background = TryBrush("ColorBrush7"),
+                BorderBrush = bad
+                    ? new SolidColorBrush(Color.FromRgb(0xE2, 0x8B, 0x80))
+                    : TryBrush("ColorBrush6"),
+                BorderThickness = new Thickness(1),
+                Padding = new Thickness(10, 7, 8, 8),
+                Margin = new Thickness(0, 0, 0, 6),
+                Opacity = p.Enabled ? 1.0 : 0.62
+            };
+
+            var grid = new Grid();
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+            var info = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+
+            var top = new StackPanel { Orientation = Orientation.Horizontal };
+            top.Children.Add(new TextBlock
+            {
+                Text = p.Name,
+                FontSize = 12.5,
+                FontWeight = FontWeights.Bold,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                VerticalAlignment = VerticalAlignment.Center
+            });
+            if (!p.Enabled)
+                top.Children.Add(SmallTag("已禁用", Color.FromRgb(0x8C, 0x8C, 0x8C)));
+            if (bad)
+                top.Children.Add(SmallTag("日志报错 " + p.ErrorCount, Color.FromRgb(0xC0, 0x3A, 0x2B)));
+            if (p.IsFolder)
+                top.Children.Add(SmallTag("文件夹", Color.FromRgb(0x5B, 0x8D, 0xD6)));
+            info.Children.Add(top);
+
+            var bits = new List<string>();
+            bits.Add(string.IsNullOrWhiteSpace(p.Version)
+                ? "版本未知"
+                : (p.Version.StartsWith("v", StringComparison.OrdinalIgnoreCase) ? p.Version : "v" + p.Version));
+            bits.Add(PluginManager.HumanSize(p.Size));
+            bits.Add(p.Modified.ToString("yyyy-MM-dd"));
+            info.Children.Add(new TextBlock
+            {
+                Text = string.Join("  ·  ", bits),
+                FontSize = 11,
+                Foreground = new SolidColorBrush(Color.FromRgb(0x8C, 0x8C, 0x8C)),
+                Margin = new Thickness(0, 2, 0, 0),
+                TextTrimming = TextTrimming.CharacterEllipsis
+            });
+
+            var buttons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+
+            var toggle = new Controls.MyButton
+            {
+                Height = 24,
+                Width = 64,
+                TextSize = 11.5,
+                Text = p.Enabled ? "禁用" : "启用",
+                ColorType = p.Enabled ? Controls.MyButtonColor.Normal : Controls.MyButtonColor.Highlight,
+                Margin = new Thickness(0, 0, 6, 0)
+            };
+            var captured = p;
+            toggle.Click += (s, e) =>
+            {
+                string err = captured.Enabled ? PluginManager.Disable(captured) : PluginManager.Enable(captured);
+                if (err != null)
+                {
+                    MessageBox.Show(err, "改不了这个模组", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                RefreshPlugins();
+            };
+
+            var infoBtn = new Controls.MyButton
+            {
+                Height = 24, Width = 56, TextSize = 11.5, Text = "信息",
+                Margin = new Thickness(0, 0, 6, 0)
+            };
+            infoBtn.Click += (s, e) =>
+                MessageBox.Show(PluginManager.Describe(captured), "模组信息",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+
+            var updateBtn = new Controls.MyButton
+            {
+                Height = 24, Width = 56, TextSize = 11.5, Text = "更新"
+            };
+            updateBtn.Click += async (s, e) => await CheckUpdateAsync(captured);
+
+            buttons.Children.Add(toggle);
+            buttons.Children.Add(infoBtn);
+            buttons.Children.Add(updateBtn);
+
+            Grid.SetColumn(info, 0);
+            Grid.SetColumn(buttons, 1);
+            grid.Children.Add(info);
+            grid.Children.Add(buttons);
+            row.Child = grid;
+            return row;
+        }
+
+        private static TextBlock SmallTag(string text, Color color)
+        {
+            return new TextBlock
+            {
+                Text = text,
+                FontSize = 10.5,
+                Foreground = new SolidColorBrush(color),
+                Margin = new Thickness(8, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center
+            };
+        }
+
+        /// <summary>「更新」：按模组名去香蕉网搜一下，找到就跳到详情页看最新版本。</summary>
+        private async Task CheckUpdateAsync(PluginEntry p)
+        {
+            string keyword = p.Name ?? "";
+            if (keyword.ToLowerInvariant().EndsWith(".dll"))
+                keyword = keyword.Substring(0, keyword.Length - 4);
+
+            if (!await ModBrowser.EnsureAsync())
+            {
+                GameService.OpenUrl("https://gamebanana.com/search?_sSearchString="
+                                    + Uri.EscapeDataString(keyword));
+                MessageBox.Show("本地接口没起来（多半是没装 Python），已经在浏览器里打开香蕉网搜索页。",
+                    "检查更新", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            List<ModBrowser.ModSearchHit> hits;
+            try
+            {
+                hits = await ModBrowser.SearchAsync(keyword);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("搜香蕉网失败：" + ex.Message, "检查更新", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            var hit = hits.FirstOrDefault(h => (h.Game ?? "").IndexOf("Baldi", StringComparison.OrdinalIgnoreCase) >= 0)
+                      ?? hits.FirstOrDefault();
+
+            if (hit == null)
+            {
+                GameService.OpenUrl("https://gamebanana.com/search?_sSearchString="
+                                    + Uri.EscapeDataString(keyword));
+                MessageBox.Show("香蕉网上没搜到「" + keyword + "」，已经打开搜索页，你可以自己翻一下。",
+                    "检查更新", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            bool same = !string.IsNullOrWhiteSpace(hit.Version)
+                        && !string.IsNullOrWhiteSpace(p.Version)
+                        && hit.Version.Trim('v', 'V').Trim() == p.Version.Trim('v', 'V').Trim();
+
+            string msg = "香蕉网匹配到：" + hit.Name + "\n"
+                         + "香蕉网版本：" + (string.IsNullOrWhiteSpace(hit.Version) ? "没读到" : hit.Version) + "\n"
+                         + "本地版本：" + (string.IsNullOrWhiteSpace(p.Version) ? "读不出来" : p.Version) + "\n\n"
+                         + (same ? "版本一样，应该已经是最新的了。" : "版本不一样的话，直接在下面详情里点下载，再替换 plugins 里的文件。")
+                         + "\n\n已经在页面下方打开它的详情。";
+
+            MessageBox.Show(msg, "检查更新", MessageBoxButton.OK, MessageBoxImage.Information);
+            await LoadDetailAsync(hit.Id);
+            Scroller.ScrollToEnd();
+        }
+
+        private void BtnPluginRefresh_Click(object sender, EventArgs e)
+        {
+            RefreshPlugins();
+        }
+
+        private void BtnPluginEnableAll_Click(object sender, EventArgs e)
+        {
+            string result = PluginManager.EnableAll();
+            MessageBox.Show(result, "全部启用", MessageBoxButton.OK, MessageBoxImage.Information);
+            RefreshPlugins();
         }
 
         /// <summary>报错检测那一块的状态。</summary>

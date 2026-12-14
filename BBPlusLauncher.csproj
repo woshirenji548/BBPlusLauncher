@@ -11,7 +11,7 @@
     <RootNamespace>BBPlusLauncher</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Product>BB+ 启动器</Product>
     <AssemblyTitle>BB+ 启动器</AssemblyTitle>
     <Company>Third-party fan project</Company>

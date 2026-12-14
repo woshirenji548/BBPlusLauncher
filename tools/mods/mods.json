@@ -433,7 +433,7 @@
   },
   "details": {
     "741206": {
-      "_ts": 1797175494,
+      "_ts": 1797251306,
       "data": {
         "id": 741206,
         "name": "Store Pack",
@@ -448,12 +448,7 @@
           "https://images.gamebanana.com/img/ss/mods/6afa0d9969ea7.jpg",
           "https://images.gamebanana.com/img/ss/mods/6afa0d9973e33.jpg"
         ],
-        "local_images": [
-          "/home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/741206_daf1b21bbc.jpg",
-          "/home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/741206_b3371c8a14.jpg",
-          "/home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/741206_33c69c4d93.jpg",
-          "/home/user/Doubao/chats/38460222169671938/BBPlusLauncher/tools/mods/images/741206_a5fd9a65a1.jpg"
-        ],
+        "local_images": [],
         "requires": [
           {
             "name": "MTM API",
@@ -485,9 +480,9 @@
           }
         ],
         "download_url": "https://gamebanana.com/mods/download/741206",
-        "downloads": 178,
+        "downloads": 194,
         "like": 10,
-        "views": 939,
+        "views": 1030,
         "credits": [
           {
             "name": "Mimicry like from Times",

@@ -336,6 +336,45 @@ def fetch_list(game="bbplus", page=1, sort="default", per_page=20, use_cache=Tru
     return items
 
 
+def search_mods(keyword, with_version=False, limit=8):
+    """按关键字在香蕉网里搜模组。启动器的「更新」按钮用它查最新版本。"""
+    keyword = (keyword or "").strip()
+    if not keyword:
+        return []
+    query = urllib.parse.urlencode({
+        "_sSearchString": keyword,
+        "_sModelName": "Mod",
+        "_nPerPage": limit,
+    })
+    data = api_get("%s/Util/Search/Results?%s" % (API, query))
+
+    items = []
+    for rec in data.get("_aRecords") or []:
+        if rec.get("_sModelName") != "Mod":
+            continue
+        mod_id = rec.get("_idRow")
+        items.append({
+            "id": mod_id,
+            "name": rec.get("_sName"),
+            "version": (rec.get("_sVersion") or "").strip(),
+            "url": rec.get("_sProfileUrl") or ("https://gamebanana.com/mods/%s" % mod_id),
+            "game": ((rec.get("_aGame") or {}).get("_sName") or "").strip(),
+            "submitter": ((rec.get("_aSubmitter") or {}).get("_sName") or "").strip(),
+        })
+
+    if with_version:
+        for it in items[:3]:
+            if it.get("version"):
+                continue
+            try:
+                detail = fetch_detail(it["id"], download_images=False)
+                it["version"] = (detail.get("version") or "").strip()
+            except Exception:  # noqa: BLE001
+                pass
+
+    return items
+
+
 def fetch_detail(mod_id, download_images=True, use_cache=True, max_age=CACHE_TTL):
     mod_id = int(mod_id)
     index = _load_index()
@@ -550,6 +589,12 @@ def serve(port=8777, host="127.0.0.1"):
                 m = re.match(r"^/api/mod/(\d+)$", path)
                 if m:
                     self._json(fetch_detail(int(m.group(1))))
+                    return
+
+                if path == "/api/search":
+                    kw = (query.get("q") or [""])[0].strip()
+                    want_detail = (query.get("detail") or ["0"])[0] == "1"
+                    self._json({"items": search_mods(kw, with_version=want_detail)})
                     return
 
                 m = re.match(r"^/img/(.+)$", path)

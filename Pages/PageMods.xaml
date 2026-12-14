@@ -38,6 +38,27 @@
                 </StackPanel>
             </c:MyCard>
 
+            <!-- ===== 已安装模组（管理） ===== -->
+            <c:MyCard Title="已安装模组（能停用，用来排查）">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="TxtPluginCount" Text="还没扫到模组" FontSize="15" FontWeight="Bold"
+                                   VerticalAlignment="Center" />
+                        <c:MyButton Height="24" TextSize="11.5" Width="80" Text="刷新列表"
+                                    Margin="12,0,0,0" Click="BtnPluginRefresh_Click" />
+                        <c:MyButton Height="24" TextSize="11.5" Width="96" Text="全部启用"
+                                    Margin="8,0,0,0" Click="BtnPluginEnableAll_Click" />
+                        <c:MyButton Height="24" TextSize="11.5" Width="96" Text="打开目录"
+                                    Margin="8,0,0,0" Click="BtnOpenPlugins_Click" />
+                    </StackPanel>
+                    <TextBlock x:Name="TxtPluginTip" Style="{StaticResource HintText}" Margin="0,6,0,0"
+                               TextWrapping="Wrap"
+                               Text="停用就是把 dll 名字后面加 .disabled，BepInEx 就不加载它了；想恢复点「启用」即可，文件不会被删。哪个模组出错，左边会标红。" />
+                    <WrapPanel x:Name="PanPluginFilter" Margin="0,8,0,0" />
+                    <StackPanel x:Name="PanPlugins" Margin="0,6,0,0" />
+                </StackPanel>
+            </c:MyCard>
+
             <!-- ===== 报错检测 ===== -->
             <c:MyCard Title="报错检测">
                 <StackPanel>

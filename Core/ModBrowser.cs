@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
@@ -296,6 +297,56 @@ namespace BBPlusLauncher.Core
         public static async Task<string> GetJsonAsync(string path)
         {
             return await Http.GetStringAsync(BaseUrl + path).ConfigureAwait(false);
+        }
+
+        /// <summary>香蕉网搜索结果（给「更新」按钮查最新版本用）。</summary>
+        public class ModSearchHit
+        {
+            public int Id { get; set; }
+            public string Name { get; set; }
+            public string Version { get; set; }
+            public string Url { get; set; }
+            public string Game { get; set; }
+        }
+
+        public static async Task<List<ModSearchHit>> SearchAsync(string keyword)
+        {
+            var list = new List<ModSearchHit>();
+            if (string.IsNullOrWhiteSpace(keyword)) return list;
+            try
+            {
+                string json = await GetJsonAsync("/api/search?q=" + Uri.EscapeDataString(keyword) + "&detail=1")
+                    .ConfigureAwait(false);
+                using (var doc = System.Text.Json.JsonDocument.Parse(json))
+                {
+                    System.Text.Json.JsonElement items;
+                    if (!doc.RootElement.TryGetProperty("items", out items) ||
+                        items.ValueKind != System.Text.Json.JsonValueKind.Array)
+                        return list;
+
+                    foreach (var it in items.EnumerateArray())
+                    {
+                        var hit = new ModSearchHit();
+                        System.Text.Json.JsonElement v;
+                        if (it.TryGetProperty("id", out v) && v.ValueKind == System.Text.Json.JsonValueKind.Number)
+                            hit.Id = v.GetInt32();
+                        if (it.TryGetProperty("name", out v) && v.ValueKind == System.Text.Json.JsonValueKind.String)
+                            hit.Name = v.GetString();
+                        if (it.TryGetProperty("version", out v) && v.ValueKind == System.Text.Json.JsonValueKind.String)
+                            hit.Version = v.GetString();
+                        if (it.TryGetProperty("url", out v) && v.ValueKind == System.Text.Json.JsonValueKind.String)
+                            hit.Url = v.GetString();
+                        if (it.TryGetProperty("game", out v) && v.ValueKind == System.Text.Json.JsonValueKind.String)
+                            hit.Game = v.GetString();
+                        if (hit.Id > 0) list.Add(hit);
+                    }
+                }
+            }
+            catch
+            {
+                // 接口没起来 / 香蕉网抽风，上层退回浏览器搜索
+            }
+            return list;
         }
 
         public static async Task<byte[]> GetBytesAsync(string path)
