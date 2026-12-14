@@ -5,21 +5,39 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: Publish
+
+      - name: 编译单文件 exe
         run: >
           dotnet publish -c Release -r win-x64 --self-contained true
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
           -p:EnableCompressionInSingleFile=true -p:EnableWindowsTargeting=true -o publish
+
       - uses: actions/upload-artifact@v4
         with:
           name: BBPlusLauncher-win-x64
           path: publish/BBPlusLauncher.exe
           if-no-files-found: error
+
+      - name: 更新 latest Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload latest publish/BBPlusLauncher.exe --clobber
+          } else {
+            gh release create latest publish/BBPlusLauncher.exe --title "最新构建" --notes "自动构建的 BB+ 启动器单文件版，下载 BBPlusLauncher.exe 直接双击运行。"
+          }
