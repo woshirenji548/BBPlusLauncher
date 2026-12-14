@@ -18,7 +18,15 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: 编译单文件 exe
+      - name: 编译记录插件（先用占位程序集对着签名编译）
+        shell: pwsh
+        run: |
+          dotnet build BBRecordPlugin/stubs/unity/UnityEngineStub.csproj -c Release -o BBRecordPlugin/stubs/out
+          dotnet build BBRecordPlugin/stubs/bepinex/BepInExStub.csproj -c Release -o BBRecordPlugin/stubs/out
+          dotnet build BBRecordPlugin/BBRecordPlugin.csproj -c Release -o BBRecordPlugin/out
+          Get-ChildItem BBRecordPlugin/out
+
+      - name: 编译启动器单文件 exe
         run: >
           dotnet publish -c Release -r win-x64 --self-contained true
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
@@ -27,17 +35,26 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: BBPlusLauncher-win-x64
-          path: publish/BBPlusLauncher.exe
+          path: |
+            publish/BBPlusLauncher.exe
+            BBRecordPlugin/out/BBRecordPlugin.dll
           if-no-files-found: error
 
-      - name: 更新 latest Release
+      - name: 下载 Python 安装包
         shell: pwsh
+        run: |
+          $url = 'https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe'
+          Invoke-WebRequest -Uri $url -OutFile python-installer.exe
+          Get-Item python-installer.exe | Select-Object Length
+
+      - name: 更新 latest Release
+        shell: pwwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view latest *> $null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload latest publish/BBPlusLauncher.exe --clobber
+            gh release upload latest publish/BBPlusLauncher.exe BBRecordPlugin/out/BBRecordPlugin.dll python-installer.exe --clobber
           } else {
-            gh release create latest publish/BBPlusLauncher.exe --title "最新构建" --notes "自动构建的 BB+ 启动器单文件版，下载 BBPlusLauncher.exe 直接双击运行。"
+            gh release create latest publish/BBPlusLauncher.exe BBRecordPlugin/out/BBRecordPlugin.dll python-installer.exe --title "最新构建" --notes "自动构建的 BB+ 启动器单文件版。下载 BBPlusLauncher.exe 直接双击运行。模组页打不开的话，再下 python-installer.exe 装一下 Python。"
           }
