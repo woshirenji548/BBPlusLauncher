@@ -1,0 +1,171 @@
+<UserControl x:Class="BBPlusLauncher.Pages.PageSetup"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:BBPlusLauncher.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="25,25,25,15">
+        <StackPanel>
+
+            <TextBlock Text="设置" Style="{StaticResource PageTitle}" />
+
+            <!-- ===== 主题（照 PCL 的 ThemeRefresh 实现） ===== -->
+            <c:MyCard Title="主题">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource HintText}"
+                               Text="主色由「色相 + 饱和度」按 PCL 的 8 级 HSL 阶梯算出，标题栏、选中项、按钮、提示条、彩色背景会一起变。" />
+
+                    <WrapPanel x:Name="PanPresets" Margin="0,10,0,0" />
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="86" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="62" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="色相" Style="{StaticResource FieldLabel}" />
+                        <Slider x:Name="SliderHue" Grid.Column="1" Style="{StaticResource SliderBar}"
+                                Minimum="0" Maximum="359" IsSnapToTickEnabled="True" TickFrequency="1"
+                                ValueChanged="SliderHue_Changed" />
+                        <TextBlock x:Name="LabHue" Grid.Column="2" Style="{StaticResource FieldLabel}"
+                                   HorizontalAlignment="Right" Margin="0" Text="218°" />
+                    </Grid>
+
+                    <Grid Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="86" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="62" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="饱和度" Style="{StaticResource FieldLabel}" />
+                        <Slider x:Name="SliderSat" Grid.Column="1" Style="{StaticResource SliderBar}"
+                                Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                ValueChanged="SliderSat_Changed" />
+                        <TextBlock x:Name="LabSat" Grid.Column="2" Style="{StaticResource FieldLabel}"
+                                   HorizontalAlignment="Right" Margin="0" Text="96%" />
+                    </Grid>
+
+                    <Grid Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="86" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="62" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="亮度微调" Style="{StaticResource FieldLabel}" />
+                        <Slider x:Name="SliderLight" Grid.Column="1" Style="{StaticResource SliderBar}"
+                                Minimum="0" Maximum="40" IsSnapToTickEnabled="True" TickFrequency="1"
+                                ValueChanged="SliderLight_Changed" ToolTip="中间为 0，向左更暗，向右更亮" />
+                        <TextBlock x:Name="LabLight" Grid.Column="2" Style="{StaticResource FieldLabel}"
+                                   HorizontalAlignment="Right" Margin="0" Text="0" />
+                    </Grid>
+
+                    <Grid Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="86" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="62" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="顶栏色相差" Style="{StaticResource FieldLabel}" />
+                        <Slider x:Name="SliderDelta" Grid.Column="1" Style="{StaticResource SliderBar}"
+                                Minimum="0" Maximum="180" IsSnapToTickEnabled="True" TickFrequency="1"
+                                ValueChanged="SliderDelta_Changed" ToolTip="中间为纯色，两端为渐变" />
+                        <TextBlock x:Name="LabDelta" Grid.Column="2" Style="{StaticResource FieldLabel}"
+                                   HorizontalAlignment="Right" Margin="0" Text="0" />
+                    </Grid>
+
+                    <CheckBox x:Name="CheckColorful" Style="{StaticResource CheckBoxItem}" Content="叠加彩色背景"
+                              Margin="0,12,0,0" Checked="CheckColorful_Changed" Unchecked="CheckColorful_Changed" />
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="86" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="62" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="窗口不透明度" Style="{StaticResource FieldLabel}" />
+                        <Slider x:Name="SliderTransparent" Grid.Column="1" Style="{StaticResource SliderBar}"
+                                Minimum="0" Maximum="1000" IsSnapToTickEnabled="True" TickFrequency="10"
+                                ValueChanged="SliderTransparent_Changed" />
+                        <TextBlock x:Name="LabTransparent" Grid.Column="2" Style="{StaticResource FieldLabel}"
+                                   HorizontalAlignment="Right" Margin="0" Text="100%" />
+                    </Grid>
+                </StackPanel>
+            </c:MyCard>
+
+            <!-- ===== 游戏路径 ===== -->
+            <c:MyCard Title="游戏路径">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtPath" Style="{StaticResource InputBox}" IsReadOnly="True" />
+                        <c:MyButton Grid.Column="1" Height="28" Width="72" Text="浏览…"
+                                    Click="BtnBrowse_Click" Margin="8,0,0,0" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <c:MyButton Height="28" Width="88" Text="自动检测" Click="BtnDetect_Click" Margin="0,0,8,0" />
+                        <c:MyButton Height="28" Width="104" Text="打开配置目录" Click="BtnOpenCfg_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </c:MyCard>
+
+            <!-- ===== 启动 ===== -->
+            <c:MyCard Title="启动方式">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="显示模式" Style="{StaticResource FieldLabel}" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <RadioButton x:Name="SegFull" Style="{StaticResource SegmentItem}" Content="全屏"
+                                         GroupName="SetupMode" Tag="fullscreen" Checked="SegMode_Checked" Margin="0,0,6,0" />
+                            <RadioButton x:Name="SegWindow" Style="{StaticResource SegmentItem}" Content="窗口"
+                                         GroupName="SetupMode" Tag="window" Checked="SegMode_Checked" Margin="0,0,6,0" />
+                            <RadioButton x:Name="SegBorderless" Style="{StaticResource SegmentItem}" Content="无边框"
+                                         GroupName="SetupMode" Tag="borderless" Checked="SegMode_Checked" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="分辨率" Style="{StaticResource FieldLabel}" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <RadioButton x:Name="Seg720" Style="{StaticResource SegmentItem}" Content="1280×720"
+                                         GroupName="SetupRes" Tag="1280x720" Checked="SegRes_Checked" Margin="0,0,6,0" />
+                            <RadioButton x:Name="Seg900" Style="{StaticResource SegmentItem}" Content="1600×900"
+                                         GroupName="SetupRes" Tag="1600x900" Checked="SegRes_Checked" Margin="0,0,6,0" />
+                            <RadioButton x:Name="Seg1080" Style="{StaticResource SegmentItem}" Content="1920×1080"
+                                         GroupName="SetupRes" Tag="1920x1080" Checked="SegRes_Checked" Margin="0,0,6,0" />
+                            <RadioButton x:Name="Seg1440" Style="{StaticResource SegmentItem}" Content="2560×1440"
+                                         GroupName="SetupRes" Tag="2560x1440" Checked="SegRes_Checked" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="附加参数" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="TxtArgs" Grid.Column="1" Style="{StaticResource InputBox}"
+                                 ToolTip="例如 -force-d3d11 或 -logFile output_log.txt" />
+                    </Grid>
+                </StackPanel>
+            </c:MyCard>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <c:MyButton ColorType="Highlight" Height="32" Width="96" Text="保存设置"
+                            Click="BtnSave_Click" Margin="0,0,8,0" />
+                <c:MyButton Height="32" Width="96" Text="恢复默认" Click="BtnReset_Click" />
+                <TextBlock x:Name="TxtSaved" Text="已保存" Foreground="#16A34A" FontSize="12"
+                           VerticalAlignment="Center" Margin="12,0,0,0" Visibility="Collapsed" />
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

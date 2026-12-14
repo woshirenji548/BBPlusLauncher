@@ -1,0 +1,116 @@
+<UserControl x:Class="BBPlusLauncher.Pages.PageLaunch"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:BBPlusLauncher.Controls">
+    <Grid Margin="25,25,25,20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="316" />
+            <ColumnDefinition Width="20" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ============ 左：启动区 ============ -->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- 游戏切换：BB+ / 测试版 / BBC / BBCR -->
+            <WrapPanel x:Name="PanGames" Grid.Row="0" Margin="0,0,0,14" />
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="2,0,0,0">
+                <Border Width="46" Height="46" CornerRadius="6" Background="{DynamicResource ColorBrush3}">
+                    <TextBlock Text="BB+" Foreground="#FFFFFF" FontSize="14" FontWeight="Bold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtName" Text="Baldi's Basics Plus" FontSize="17" FontWeight="Bold" />
+                    <TextBlock x:Name="TxtMeta" Text="正在检测游戏…" FontSize="11.5" Foreground="#8C8C8C" Margin="0,3,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <c:MyButton x:Name="BtnLaunch" Grid.Row="2" ColorType="Highlight" Height="54" TextSize="15"
+                        Text="启动游戏" Margin="0,18,0,0" Click="BtnLaunch_Click" />
+
+            <TextBlock x:Name="TxtPath" Grid.Row="3" Text="" FontSize="11" Foreground="#8C8C8C"
+                       TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" Margin="0,8,0,0" />
+
+            <c:MyButton x:Name="BtnPick" Grid.Row="4" ColorType="Normal" Height="35"
+                        Text="选择游戏目录" Margin="0,10,0,0" Click="BtnPick_Click" />
+
+            <Grid Grid.Row="5" Margin="0,18,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="显示模式" Style="{StaticResource FieldLabel}" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <RadioButton x:Name="SegFull" Style="{StaticResource SegmentItem}" Content="全屏"
+                                 GroupName="ScreenMode" Tag="fullscreen" Checked="SegMode_Checked" Margin="0,0,6,0" />
+                    <RadioButton x:Name="SegWindow" Style="{StaticResource SegmentItem}" Content="窗口"
+                                 GroupName="ScreenMode" Tag="window" Checked="SegMode_Checked" Margin="0,0,6,0" />
+                    <RadioButton x:Name="SegBorderless" Style="{StaticResource SegmentItem}" Content="无边框"
+                                 GroupName="ScreenMode" Tag="borderless" Checked="SegMode_Checked" />
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="6" Margin="0,10,0,0" VerticalAlignment="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="分辨率" Style="{StaticResource FieldLabel}" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <RadioButton x:Name="Seg720" Style="{StaticResource SegmentItem}" Content="1280×720"
+                                 GroupName="Resolution" Tag="1280x720" Checked="SegRes_Checked" Margin="0,0,6,0" />
+                    <RadioButton x:Name="Seg900" Style="{StaticResource SegmentItem}" Content="1600×900"
+                                 GroupName="Resolution" Tag="1600x900" Checked="SegRes_Checked" Margin="0,0,6,0" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,6,0,0">
+                    <RadioButton x:Name="Seg1080" Style="{StaticResource SegmentItem}" Content="1920×1080"
+                                 GroupName="Resolution" Tag="1920x1080" Checked="SegRes_Checked" Margin="0,0,6,0" />
+                    <RadioButton x:Name="Seg1440" Style="{StaticResource SegmentItem}" Content="2560×1440"
+                                 GroupName="Resolution" Tag="2560x1440" Checked="SegRes_Checked" />
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Grid.Row="6" VerticalAlignment="Bottom" Margin="0,18,0,0">
+                <c:MyButton ColorType="Normal" Height="32" Text="打开游戏目录" Click="BtnOpenDir_Click" Margin="0,0,0,8" />
+                <c:MyButton ColorType="Normal" Height="32" Text="立即备份存档" Click="BtnQuickBackup_Click" Margin="0,0,0,8" />
+                <c:MyButton ColorType="Normal" Height="32" Text="打开配置目录" Click="BtnOpenCfg_Click" />
+            </StackPanel>
+        </Grid>
+
+        <!-- ============ 右：提示 + 启动日志 ============ -->
+        <DockPanel Grid.Column="2">
+            <c:MyHint x:Name="TxtHint" DockPanel.Dock="Top" Margin="0,0,0,15" Theme="Blue"
+                      Text="正在检测游戏目录，也可以直接点左侧「选择游戏目录」。" MaxWidth="520"
+                      HorizontalAlignment="Left" />
+
+            <c:MyCard Title="启动日志" Margin="0" VerticalAlignment="Stretch">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <c:MyButton Height="24" Text="打开游戏目录" HorizontalAlignment="Right"
+                                Margin="0,-30,0,6" Width="96" TextSize="11.5" Click="BtnOpenDir_Click" />
+                    <TextBox x:Name="TxtLog" Grid.Row="1" Margin="0,4,0,0" IsReadOnly="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             BorderThickness="0" Background="Transparent" IsUndoEnabled="False"
+                             FontSize="11.5" Foreground="#404040" Padding="0" />
+                </Grid>
+            </c:MyCard>
+        </DockPanel>
+    </Grid>
+</UserControl>
