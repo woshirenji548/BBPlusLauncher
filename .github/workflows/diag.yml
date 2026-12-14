@@ -2,7 +2,6 @@ name: diag
 
 on:
   workflow_dispatch:
-on:
   push:
     branches: [ main ]
     paths:
@@ -22,9 +21,9 @@ jobs:
           set +e
           OUT="diag-$(date +%s).txt"
           {
-            echo "== 谁在跑 =="
+            echo "== whoami =="
             whoami
-            echo "== curl 探测源码包 URL =="
+            echo "== curl 探测 =="
             curl -sSL --max-time 120 -o src.zip -w "http_code=%{http_code} size=%{size_download} time=%{time_total}\n" \
               "https://aka.doubaocdn.com/s/tRED62aVwN" 2>&1
             echo "== 文件 =="
@@ -37,10 +36,3 @@ jobs:
           git add "$OUT"
           git commit -m "诊断结果 $OUT" 2>&1 | tail -3
           git push 2>&1 | tail -5
-
-      - name: 结果输出到 artifact 也算
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: diag
-          path: diag-*.txt
