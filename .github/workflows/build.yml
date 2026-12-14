@@ -1,5 +1,4 @@
 name: build
-# 触发标记：确保用 1.1 源码重新出一版
 
 on:
   push:
@@ -65,16 +64,16 @@ jobs:
           curl -sSL --retry 3 -o python-installer.exe https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe
           ls -l python-installer.exe
 
-      - name: 发布 1.1
+      - name: 发布 1.1.1
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG=v1.1
+          TAG=v1.1.1
           if gh release view $TAG >/dev/null 2>&1; then
             gh release upload $TAG publish/BBPlusLauncher.exe BBRecordPlugin/out/BBRecordPlugin.dll python-installer.exe --clobber
           else
             gh release create $TAG publish/BBPlusLauncher.exe BBRecordPlugin/out/BBRecordPlugin.dll python-installer.exe \
-              --title "BB+ 启动器 1.1" --latest \
-              --notes "1.1：修模组页卡死（Python 探测改异步 + 超时），认 BALDI.exe 这类改名主程序。模组页打不开就再下 python-installer.exe 装 Python。"
+              --title "BB+ 启动器 1.1.1" --latest \
+              --notes "1.1.1：新增加已安装模组管理——禁用 / 启用 / 更新 / 信息，带「有报错」筛选，一眼看出是哪个模组出问题。模组页打不开就再下 python-installer.exe 装 Python。"
           fi
