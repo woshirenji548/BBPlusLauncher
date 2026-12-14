@@ -1,4 +1,5 @@
 name: build
+# 触发标记：确保用 1.1 源码重新出一版
 
 on:
   push:
@@ -13,6 +14,12 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: 确认源码版本
+        shell: bash
+        run: |
+          echo "commit: $(git rev-parse --short HEAD)"
+          grep -o "<Version>[^<]*" BBPlusLauncher.csproj
 
       - uses: actions/setup-dotnet@v4
         with:
