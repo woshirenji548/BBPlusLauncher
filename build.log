@@ -1,0 +1,35 @@
+=== plugin stubs
+  Determining projects to restore...
+  Restored D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\unity\UnityEngineStub.csproj (in 2.33 sec).
+  UnityEngineStub -> D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\out\UnityEngine.CoreModule.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.48
+  Determining projects to restore...
+  Restored D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\bepinex\BepInExStub.csproj (in 42 ms).
+  BepInExStub -> D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\out\BepInEx.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.40
+=== plugin
+  Determining projects to restore...
+  Restored D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\BBRecordPlugin.csproj (in 44 ms).
+  BBRecordPlugin -> D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\out\BBRecordPlugin.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.61
+=== launcher
+  Determining projects to restore...
+  Restored D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher.csproj (in 6.71 sec).
+  BBPlusLauncher -> D:\a\BBPlusLauncher\BBPlusLauncher\bin\Release\net8.0-windows\win-x64\BBPlusLauncher.dll
+  BBPlusLauncher -> D:\a\BBPlusLauncher\BBPlusLauncher\publish\
+=== done
