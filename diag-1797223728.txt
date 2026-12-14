@@ -1,7 +1,0 @@
-== whoami ==
-runner
-== curl 探测 ==
-http_code=200 size=3420744 time=3.484443
-== 文件 ==
--rw-r--r-- 1 runner runner 3420744 Dec 14 04:48 src.zip
-src.zip: Zip archive data, made by v3.0 UNIX, extract using at least v1.0, last modified Dec 14 2026 00:18:30, uncompressed size 0, method=store
