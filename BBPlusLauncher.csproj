@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>BBPlusLauncher</AssemblyName>
+    <RootNamespace>BBPlusLauncher</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('app.ico')">app.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>BB+ 启动器</Product>
+    <AssemblyTitle>BB+ 启动器</AssemblyTitle>
+    <Company>Third-party fan project</Company>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 模组爬虫脚本随 exe 一起走，首次用时释放到数据目录 -->
+    <EmbeddedResource Include="tools/banana_mods.py" LogicalName="BBPlusLauncher.tools.banana_mods.py" />
+  </ItemGroup>
+
+</Project>
