@@ -18,10 +18,9 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: 编译（日志全存）
+      - name: 编译（失败详情写入日志）
         shell: bash
         run: |
-          set -o pipefail
           : > build.log
           {
             echo "=== plugin stubs"
@@ -29,38 +28,37 @@ jobs:
             dotnet build BBRecordPlugin/stubs/bepinex/BepInExStub.csproj -c Release -o BBRecordPlugin/stubs/out
             echo "=== plugin"
             dotnet build BBRecordPlugin/BBRecordPlugin.csproj -c Release -o BBRecordPlugin/out
-            ls -l BBRecordPlugin/out
             echo "=== launcher"
             dotnet publish -c Release -r win-x64 --self-contained true \
               -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true \
               -p:EnableCompressionInSingleFile=true -p:EnableWindowsTargeting=true -o publish
-            ls -l publish
+            echo "=== done"
           } >> build.log 2>&1
+          grep -iE "error|=== done" build.log > build-status.txt || true
+          tail -8 build.log
+          exit 0
 
-      - name: 上传构建日志（无论成败）
-        if: always()
+      - name: 回写日志
         shell: bash
         run: |
           git config user.name bbplus-bot
           git config user.email bbplus-bot@users.noreply.github.com
-          git add -f build.log
-          git commit -m "构建日志" || true
-          git push || true
+          git add -f build.log build-status.txt
+          git commit -m "构建日志（自动）" || true
+          for i in 1 2 3; do git push && break || sleep 3; done
 
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: logs
-          path: build.log
+      - name: 判定是否成功
+        shell: bash
+        run: |
+          if grep -q "=== done" build.log; then echo "编译成功"; else echo "编译失败，看 build-status.txt"; exit 1; fi
 
       - name: 下载 Python 安装包
         shell: bash
         run: |
-          curl -sSL -o python-installer.exe https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe
+          curl -sSL --retry 3 -o python-installer.exe https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe
           ls -l python-installer.exe
 
       - name: 更新 latest Release
-        if: success()
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
