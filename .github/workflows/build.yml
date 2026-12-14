@@ -43,12 +43,11 @@ jobs:
       - name: 下载 Python 安装包
         shell: pwsh
         run: |
-          $url = 'https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe'
-          Invoke-WebRequest -Uri $url -OutFile python-installer.exe
+          Invoke-WebRequest -Uri 'https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe' -OutFile python-installer.exe
           Get-Item python-installer.exe | Select-Object Length
 
       - name: 更新 latest Release
-        shell: pwwsh
+        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
