@@ -1,0 +1,57 @@
+=== plugin stubs
+  Determining projects to restore...
+  Restored D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\unity\UnityEngineStub.csproj (in 1.79 sec).
+  UnityEngineStub -> D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\out\UnityEngine.CoreModule.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.65
+  Determining projects to restore...
+  Restored D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\bepinex\BepInExStub.csproj (in 29 ms).
+  BepInExStub -> D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\out\BepInEx.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.28
+=== plugin
+  Determining projects to restore...
+  Restored D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\BBRecordPlugin.csproj (in 28 ms).
+  BBRecordPlugin -> D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\out\BBRecordPlugin.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.34
+total 8
+-rwxr-xr-x 1 runneradmin 197121 6656 Dec 14 05:56 BBRecordPlugin.dll
+=== launcher
+  Determining projects to restore...
+  Restored D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher.csproj (in 7.31 sec).
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\bepinex\obj\Release\netstandard2.0\.NETStandard,Version=v2.0.AssemblyAttributes.cs(4,12): error CS0579: Duplicate 'global::System.Runtime.Versioning.TargetFrameworkAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\bepinex\obj\Release\netstandard2.0\BepInExStub.AssemblyInfo.cs(13,12): error CS0579: Duplicate 'System.Reflection.AssemblyCompanyAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\bepinex\obj\Release\netstandard2.0\BepInExStub.AssemblyInfo.cs(14,12): error CS0579: Duplicate 'System.Reflection.AssemblyConfigurationAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\bepinex\obj\Release\netstandard2.0\BepInExStub.AssemblyInfo.cs(15,12): error CS0579: Duplicate 'System.Reflection.AssemblyFileVersionAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\bepinex\obj\Release\netstandard2.0\BepInExStub.AssemblyInfo.cs(16,12): error CS0579: Duplicate 'System.Reflection.AssemblyInformationalVersionAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\bepinex\obj\Release\netstandard2.0\BepInExStub.AssemblyInfo.cs(17,12): error CS0579: Duplicate 'System.Reflection.AssemblyProductAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\bepinex\obj\Release\netstandard2.0\BepInExStub.AssemblyInfo.cs(18,12): error CS0579: Duplicate 'System.Reflection.AssemblyTitleAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\bepinex\obj\Release\netstandard2.0\BepInExStub.AssemblyInfo.cs(19,12): error CS0579: Duplicate 'System.Reflection.AssemblyVersionAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\unity\obj\Release\netstandard2.0\.NETStandard,Version=v2.0.AssemblyAttributes.cs(4,12): error CS0579: Duplicate 'global::System.Runtime.Versioning.TargetFrameworkAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\unity\obj\Release\netstandard2.0\UnityEngineStub.AssemblyInfo.cs(13,12): error CS0579: Duplicate 'System.Reflection.AssemblyCompanyAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\unity\obj\Release\netstandard2.0\UnityEngineStub.AssemblyInfo.cs(14,12): error CS0579: Duplicate 'System.Reflection.AssemblyConfigurationAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\unity\obj\Release\netstandard2.0\UnityEngineStub.AssemblyInfo.cs(15,12): error CS0579: Duplicate 'System.Reflection.AssemblyFileVersionAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\unity\obj\Release\netstandard2.0\UnityEngineStub.AssemblyInfo.cs(16,12): error CS0579: Duplicate 'System.Reflection.AssemblyInformationalVersionAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\unity\obj\Release\netstandard2.0\UnityEngineStub.AssemblyInfo.cs(17,12): error CS0579: Duplicate 'System.Reflection.AssemblyProductAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\unity\obj\Release\netstandard2.0\UnityEngineStub.AssemblyInfo.cs(18,12): error CS0579: Duplicate 'System.Reflection.AssemblyTitleAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\BBRecordPlugin\stubs\unity\obj\Release\netstandard2.0\UnityEngineStub.AssemblyInfo.cs(19,12): error CS0579: Duplicate 'System.Reflection.AssemblyVersionAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\obj\Release\net8.0-windows\win-x64\BBPlusLauncher_0k2dry5n_wpftmp.AssemblyInfo.cs(13,12): error CS0579: Duplicate 'System.Reflection.AssemblyCompanyAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\obj\Release\net8.0-windows\win-x64\BBPlusLauncher_0k2dry5n_wpftmp.AssemblyInfo.cs(14,12): error CS0579: Duplicate 'System.Reflection.AssemblyConfigurationAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\obj\Release\net8.0-windows\win-x64\BBPlusLauncher_0k2dry5n_wpftmp.AssemblyInfo.cs(15,12): error CS0579: Duplicate 'System.Reflection.AssemblyFileVersionAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\obj\Release\net8.0-windows\win-x64\BBPlusLauncher_0k2dry5n_wpftmp.AssemblyInfo.cs(16,12): error CS0579: Duplicate 'System.Reflection.AssemblyInformationalVersionAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\obj\Release\net8.0-windows\win-x64\BBPlusLauncher_0k2dry5n_wpftmp.AssemblyInfo.cs(17,12): error CS0579: Duplicate 'System.Reflection.AssemblyProductAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\obj\Release\net8.0-windows\win-x64\BBPlusLauncher_0k2dry5n_wpftmp.AssemblyInfo.cs(18,12): error CS0579: Duplicate 'System.Reflection.AssemblyTitleAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
+D:\a\BBPlusLauncher\BBPlusLauncher\obj\Release\net8.0-windows\win-x64\BBPlusLauncher_0k2dry5n_wpftmp.AssemblyInfo.cs(19,12): error CS0579: Duplicate 'System.Reflection.AssemblyVersionAttribute' attribute [D:\a\BBPlusLauncher\BBPlusLauncher\BBPlusLauncher_0k2dry5n_wpftmp.csproj]
