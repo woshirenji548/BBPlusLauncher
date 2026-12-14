@@ -21,16 +21,20 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- BBRecordPlugin 是独立工程，别被主工程的默认 glob 收进来 -->
+    <Compile Remove="BBRecordPlugin\**" />
+    <None Remove="BBRecordPlugin\**" />
+    <Page Remove="BBRecordPlugin\**" />
+    <ApplicationDefinition Remove="BBRecordPlugin\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- 模组爬虫脚本随 exe 一起走，首次用时释放到数据目录 -->
     <EmbeddedResource Include="tools\banana_mods.py" LogicalName="BBPlusLauncher.tools.banana_mods.py" />
     <!-- 游玩记录插件：build BBRecordPlugin 之后才会生成，有就一起打进 exe -->
-    <!-- 仓库里插件和启动器同级（BBRecordPlugin\），本机开发时是隔壁目录，两个位置都认 -->
     <EmbeddedResource Include="BBRecordPlugin\out\BBRecordPlugin.dll"
                       LogicalName="BBPlusLauncher.Resources.BBRecordPlugin.dll"
                       Condition="Exists('BBRecordPlugin\out\BBRecordPlugin.dll')" />
-    <EmbeddedResource Include="..\BBRecordPlugin\out\BBRecordPlugin.dll"
-                      LogicalName="BBPlusLauncher.Resources.BBRecordPlugin.dll"
-                      Condition="Exists('..\BBRecordPlugin\out\BBRecordPlugin.dll')" />
   </ItemGroup>
 
 </Project>

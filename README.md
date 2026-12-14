@@ -1,5 +1,13 @@
 # BB+ 启动器
 
+## 下载（免安装）
+
+- 启动器：<https://github.com/woshirenji548/BBPlusLauncher/releases/latest/download/BBPlusLauncher.exe>
+- **Python 安装包（模组页打不开就下这个）**：<https://github.com/woshirenji548/BBPlusLauncher/releases/latest/download/python-installer.exe>
+- 记录插件（启动器会自动装，一般不用手动下）：<https://github.com/woshirenji548/BBPlusLauncher/releases/latest/download/BBRecordPlugin.dll>
+
+双击 `BBPlusLauncher.exe` 就能用。**如果「模组」页一直转圈打不开**，说明本机没有 Python：去上面的链接下载 `python-installer.exe` 装上（安装时勾着 Add to PATH、其余默认下一步即可），重启启动器再点「重新检测」。启动器里也有「下载并安装 Python」按钮，效果一样，会直接从 GitHub 拉这个安装包。
+
 Baldi's Basics Plus 的第三方启动器。界面不是「照着 PCL 画一遍」，而是**把 Plain Craft Launcher（龙腾猫跃）的控件源码逐个移植**过来，页面用这些控件拼成。
 
 ## 控件移植（`Controls/`）
@@ -130,6 +138,7 @@ Controls/   MyButton / MyCard / MyListItem / MyIconButton / MyHint（移植自 P
 Core/       Theme（主题引擎）/ Config / GameService / Logger
 Pages/      PageLaunch / PageDownload / PageSaves / PageRecords / PageMods / PageSetup / PageAbout
 tools/      banana_mods.py（GameBanana 模组爬虫 / 本地接口）
+BBRecordPlugin/  配套 BepInEx 记录插件源码（构建时打进 exe，检测到 BepInEx 就自动装进 BepInEx\plugins）
 Styles.xaml 色板与页面级样式
 ```
 
