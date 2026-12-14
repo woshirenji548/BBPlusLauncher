@@ -1,0 +1,31 @@
+name: diag2
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/diag2.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  diag2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          set +e
+          {
+            echo "date: $(date -u)"
+            curl -sSL --max-time 90 -o src.zip -w "http_code=%{http_code} size=%{size_download} time=%{time_total}\n" "https://aka.doubaocdn.com/s/tRED62aVwN"
+            echo "ls: $(ls -l src.zip 2>&1)"
+            echo "sha: $(sha256sum src.zip 2>&1)"
+          } > diag2.txt 2>&1
+          cat diag2.txt
+          git config user.name bbplus-bot
+          git config user.email bbplus-bot@users.noreply.github.com
+          git add diag2.txt
+          git commit -m "diag2" || true
+          git push || true
