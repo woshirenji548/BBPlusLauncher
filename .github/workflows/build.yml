@@ -3,6 +3,9 @@ name: build
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'build.log'
+      - 'build-status.txt'
   workflow_dispatch:
 
 permissions:
@@ -24,51 +27,40 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: 编译（失败详情写入日志）
+      - name: 编译（step 失败即停）
         shell: bash
         run: |
-          : > build.log
-          {
-            echo "=== plugin stubs"
-            dotnet build BBRecordPlugin/stubs/unity/UnityEngineStub.csproj -c Release -o BBRecordPlugin/stubs/out
-            dotnet build BBRecordPlugin/stubs/bepinex/BepInExStub.csproj -c Release -o BBRecordPlugin/stubs/out
-            echo "=== plugin"
-            dotnet build BBRecordPlugin/BBRecordPlugin.csproj -c Release -o BBRecordPlugin/out
-            echo "=== launcher"
-            dotnet publish -c Release -r win-x64 --self-contained true \
-              -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true \
-              -p:EnableCompressionInSingleFile=true -p:EnableWindowsTargeting=true -o publish
-            echo "=== done"
-          } >> build.log 2>&1
-          grep -iE "error|=== done" build.log > build-status.txt || true
-          tail -8 build.log
-          exit 0
+          set -euo pipefail
+          dotnet build BBRecordPlugin/stubs/unity/UnityEngineStub.csproj -c Release -o BBRecordPlugin/stubs/out | tee build.log
+          dotnet build BBRecordPlugin/stubs/bepinex/BepInExStub.csproj -c Release -o BBRecordPlugin/stubs/out | tee -a build.log
+          dotnet build BBRecordPlugin/BBRecordPlugin.csproj -c Release -o BBRecordPlugin/out | tee -a build.log
+          dotnet publish -c Release -r win-x64 --self-contained true \
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true \
+            -p:EnableCompressionInSingleFile=true -p:EnableWindowsTargeting=true -o publish | tee -a build.log
+          ls -l publish
+          test -f publish/BBPlusLauncher.exe
+          echo "=== done" | tee -a build.log
 
-      - name: 回写日志
-        shell: bash
-        run: |
-          git config user.name bbplus-bot
-          git config user.email bbplus-bot@users.noreply.github.com
-          git add -f build.log build-status.txt
-          git commit -m "构建日志（自动）" || true
-          for i in 1 2 3; do git push && break || sleep 3; done
-
-      - name: 判定是否成功
-        shell: bash
-        run: |
-          if grep -q "=== done" build.log; then echo "编译成功"; else echo "编译失败，看 build-status.txt"; exit 1; fi
+      - name: 失败时上传日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
 
       - name: 下载 Python 安装包
         shell: bash
         run: |
+          set -e
           curl -sSL --retry 3 -o python-installer.exe https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe
-          ls -l python-installer.exe
+          ls -l python-installer.exe BBRecordPlugin/out/BBRecordPlugin.dll
 
       - name: 发布 1.1.1
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -e
           TAG=v1.1.1
           if gh release view $TAG >/dev/null 2>&1; then
             gh release upload $TAG publish/BBPlusLauncher.exe BBRecordPlugin/out/BBRecordPlugin.dll python-installer.exe --clobber
